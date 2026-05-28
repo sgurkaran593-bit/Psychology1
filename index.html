@@ -1,488 +1,546 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introverts vs Extroverts - Psychology Project</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introverts vs Extroverts | Psychology Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: #333;
-            line-height: 1.8;
-            min-height: 100vh;
-        }
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fb;
+    color: #1d1d1d;
+    line-height: 1.7;
+}
 
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            padding: 80px 20px;
-            position: relative;
-            overflow: hidden;
-        }
+header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+}
 
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>');
-            background-size: cover;
-            background-position: bottom;
-        }
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+}
 
-        header > * {
-            position: relative;
-            z-index: 1;
-        }
+header > * {
+    position: relative;
+    z-index: 1;
+}
 
-        header h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            font-weight: 700;
-            text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
-        }
+header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
+}
 
-        header p {
-            font-size: 1.3rem;
-            font-weight: 300;
-            opacity: 0.95;
-            max-width: 600px;
-            margin: 0 auto;
-        }
+header p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
 
-        section {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 50px 20px;
-        }
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
 
-        .card {
-            background: white;
-            border-radius: 18px;
-            padding: 40px;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: slideIn 0.6s ease-out forwards;
-            opacity: 0;
-        }
+.card {
+    background: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    animation: slideIn 0.6s ease-out;
+    transition: all 0.3s ease;
+}
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
 
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
-        }
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        .card:nth-child(1) { animation-delay: 0.1s; }
-        .card:nth-child(2) { animation-delay: 0.2s; }
-        .card:nth-child(3) { animation-delay: 0.3s; }
-        .card:nth-child(4) { animation-delay: 0.4s; }
-        .card:nth-child(5) { animation-delay: 0.5s; }
-        .card:nth-child(6) { animation-delay: 0.6s; }
+h2 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    position: relative;
+    padding-bottom: 10px;
+}
 
-        h2 {
-            color: #667eea;
-            font-family: 'Poppins', sans-serif;
-            font-size: 2.2rem;
-            margin-bottom: 20px;
-            font-weight: 700;
-            position: relative;
-            padding-bottom: 15px;
-        }
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    border-radius: 2px;
+}
 
-        h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            border-radius: 2px;
-        }
+h3 {
+    color: #2a5298;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+}
 
-        h3 {
-            color: #667eea;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.3rem;
-            margin-top: 25px;
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
+.intro-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 30px;
+}
 
-        .comparison-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-top: 25px;
-        }
+.intro-text {
+    padding: 20px;
+}
 
-        .intro-card, .extro-card {
-            padding: 25px;
-            border-radius: 15px;
-            border-left: 6px solid;
-        }
+.intro-image {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
 
-        .intro-card {
-            background: linear-gradient(135deg, #e0e7ff 0%, #f0e7ff 100%);
-            border-left-color: #667eea;
-        }
+.intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
 
-        .extro-card {
-            background: linear-gradient(135deg, #ffe7e0 0%, #fff0e7 100%);
-            border-left-color: #ff6b6b;
-        }
+.intro-image:hover img {
+    transform: scale(1.05);
+}
 
-        .intro-card h4, .extro-card h4 {
-            font-size: 1.2rem;
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 25px 0;
+}
 
-        .intro-card h4 {
-            color: #667eea;
-        }
+.comparison-card {
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 6px solid;
+}
 
-        .extro-card h4 {
-            color: #ff6b6b;
-        }
+.intro-card {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0e7ff 100%);
+    border-left-color: #1e3c72;
+}
 
-        .intro-card ul, .extro-card ul {
-            list-style: none;
-            padding-left: 0;
-        }
+.extro-card {
+    background: linear-gradient(135deg, #ffe7e0 0%, #fff0e7 100%);
+    border-left-color: #ff6b6b;
+}
 
-        .intro-card li::before, .extro-card li::before {
-            content: '✓ ';
-            font-weight: bold;
-            margin-right: 8px;
-        }
+.intro-card h4 {
+    color: #1e3c72;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
 
-        .intro-card li::before {
-            color: #667eea;
-        }
+.extro-card h4 {
+    color: #ff6b6b;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
 
-        .extro-card li::before {
-            color: #ff6b6b;
-        }
+.comparison-card ul {
+    list-style: none;
+    padding-left: 0;
+}
 
-        .vocab {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            margin-top: 25px;
-        }
+.comparison-card li {
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+}
 
-        .vocab div {
-            background: linear-gradient(135deg, #f0f4ff 0%, #eef3ff 100%);
-            padding: 22px;
-            border-radius: 12px;
-            border-left: 4px solid #667eea;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+.intro-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #1e3c72;
+    font-weight: bold;
+}
 
-        .vocab div:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
-        }
+.extro-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #ff6b6b;
+    font-weight: bold;
+}
 
-        .vocab h3 {
-            margin-top: 0;
-            color: #667eea;
-            font-size: 1.1rem;
-        }
+.vocab {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
 
-        .vocab p {
-            font-size: 0.95rem;
-            color: #555;
-            margin: 0;
-        }
+.vocab div {
+    background: linear-gradient(135deg, #eef3ff 0%, #f0e7ff 100%);
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 4px solid #1e3c72;
+    transition: all 0.3s ease;
+}
 
-        .example {
-            background: linear-gradient(135deg, #dceeff 0%, #e8d5ff 100%);
-            padding: 30px;
-            border-left: 6px solid #667eea;
-            border-radius: 12px;
-            font-style: italic;
-            color: #444;
-            line-height: 1.9;
-            margin-top: 25px;
-        }
+.vocab div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(30, 60, 114, 0.15);
+}
 
-        img {
-            width: 100%;
-            border-radius: 15px;
-            margin-top: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-            transition: transform 0.3s ease;
-        }
+.vocab div b {
+    color: #1e3c72;
+    display: block;
+    margin-bottom: 8px;
+}
 
-        img:hover {
-            transform: scale(1.02);
-        }
+.example {
+    background: linear-gradient(135deg, #e8f4ff 0%, #f0e8ff 100%);
+    border-left: 6px solid #1e3c72;
+    padding: 22px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #333;
+}
 
-        .sources {
-            background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
-            padding: 25px;
-            border-radius: 12px;
-            margin-top: 20px;
-        }
+.theory-image {
+    width: 100%;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
 
-        .sources ol {
-            margin: 0;
-            padding-left: 25px;
-        }
+.theory-image:hover {
+    transform: scale(1.02);
+}
 
-        .sources li {
-            margin-bottom: 12px;
-        }
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
 
-        .sources a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
+.gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+}
 
-        .sources a:hover {
-            color: #764ba2;
-            text-decoration: underline;
-        }
+.gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
 
-        .reflection {
-            background: linear-gradient(135deg, #f0fdf4 0%, #dffcf0 100%);
-            padding: 30px;
-            border-left: 6px solid #10b981;
-            border-radius: 12px;
-            font-size: 1.05rem;
-            line-height: 1.9;
-            color: #333;
-        }
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
 
-        footer {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 50px;
-            border-top: 4px solid #667eea;
-        }
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
 
-        footer p {
-            margin: 0;
-            font-weight: 500;
-            opacity: 0.9;
-        }
+.gallery-caption {
+    padding: 15px;
+    background: white;
+    font-weight: 600;
+    color: #1e3c72;
+    text-align: center;
+}
 
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.2rem;
-            }
+.source {
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
 
-            header p {
-                font-size: 1.1rem;
-            }
+.source a {
+    color: #2a5298;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
 
-            h2 {
-                font-size: 1.8rem;
-            }
+.source a:hover {
+    color: #1e3c72;
+    text-decoration: underline;
+}
 
-            h3 {
-                font-size: 1.1rem;
-            }
+footer {
+    background: linear-gradient(135deg, #0f1c33 0%, #1a2f50 100%);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 4px solid #2a5298;
+}
 
-            .card {
-                padding: 25px;
-            }
+footer p {
+    margin: 5px 0;
+    opacity: 0.9;
+}
 
-            .comparison-container {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
 
-            .vocab {
-                grid-template-columns: 1fr;
-            }
-        }
+    .intro-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    .comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 
-        a {
-            color: #667eea;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
+    h2 {
+        font-size: 1.6rem;
+    }
 
-        a:hover {
-            color: #764ba2;
-        }
-    </style>
+    .vocab {
+        grid-template-columns: 1fr;
+    }
+
+    .image-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 <body>
-    <header>
-        <h1>The Psychology of Introverts and Extroverts</h1>
-        <p>Understanding how personality shapes behavior, emotions, and social interaction</p>
-    </header>
+<header>
+    <h1>🧠 Introverts vs Extroverts</h1>
+    <p>A Comprehensive Psychological Analysis of Personality Differences</p>
+</header>
 
-    <section>
-        <div class="card">
-            <h2>What Are Introverts and Extroverts?</h2>
+<section>
+<!-- Introduction with Image -->
+<div class="card">
+    <h2>Introduction</h2>
+    <div class="intro-section">
+        <div class="intro-text">
             <p>
-                Introverts and extroverts are different personality types studied in psychology. These terms describe how people direct their energy and interact with the world around them. Introverts often prefer quiet environments and smaller social groups, finding energy in reflection and deep thinking. Extroverts, on the other hand, gain energy from social interaction, excitement, and external stimulation. It's important to note that introversion and extroversion exist on a spectrum, and most people display characteristics of both types depending on the situation.
+            Introversion and extroversion are fundamental personality dimensions in psychology.
+            They describe how individuals gain energy and interact with their environment.
+            Introverts tend to prefer reflective, low-stimulation settings, while extroverts
+            are energized by social interaction and external stimulation.
+            Both traits exist on a continuum rather than as strict categories.
             </p>
-            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop" alt="Friends socializing and enjoying time together">
-        </div>
-
-        <div class="card">
-            <h2>Key Characteristics</h2>
-            <div class="comparison-container">
-                <div class="intro-card">
-                    <h4>Introverts Tend To:</h4>
-                    <ul>
-                        <li>Prefer smaller, close-knit social groups</li>
-                        <li>Recharge through solitude and quiet time</li>
-                        <li>Think deeply before speaking</li>
-                        <li>Prefer written communication</li>
-                        <li>Excel in one-on-one conversations</li>
-                        <li>Find large crowds draining</li>
-                    </ul>
-                </div>
-                <div class="extro-card">
-                    <h4>Extroverts Tend To:</h4>
-                    <ul>
-                        <li>Thrive in social situations</li>
-                        <li>Gain energy from group activities</li>
-                        <li>Speak openly and spontaneously</li>
-                        <li>Enjoy being the center of attention</li>
-                        <li>Build wide networks of friends</li>
-                        <li>Find quiet environments boring</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Psychology Vocabulary Terms</h2>
-            <div class="vocab">
-                <div>
-                    <h3>Personality</h3>
-                    <p>The combination of behaviors, thoughts, and emotions that make a person unique and distinctive.</p>
-                </div>
-                <div>
-                    <h3>Temperament</h3>
-                    <p>A person's natural emotional style and reaction patterns, often present from birth.</p>
-                </div>
-                <div>
-                    <h3>Social Anxiety</h3>
-                    <p>Fear or nervousness during social situations, distinct from introversion.</p>
-                </div>
-                <div>
-                    <h3>Trait Theory</h3>
-                    <p>A theory that studies personality through consistent characteristics or traits over time.</p>
-                </div>
-                <div>
-                    <h3>Behavior</h3>
-                    <p>The actions or reactions of a person in response to situations and stimuli.</p>
-                </div>
-                <div>
-                    <h3>Neuroticism</h3>
-                    <p>A tendency to experience negative emotions or sensitivity to environmental stimuli.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Psychology Concepts and Theories</h2>
-            
-            <h3>1. Trait Theory and Carl Jung's Contributions</h3>
-            <p>
-                Trait Theory explains personality through stable, measurable characteristics. Swiss psychologist Carl Jung helped popularize the concepts of introversion and extroversion in the early 1920s. He theorized that people differ fundamentally in how they direct their psychological energy—either inward (introversion) or outward (extroversion). Modern psychology continues using these ideas in widely-used personality tests like the Myers-Briggs Type Indicator (MBTI) and the Big Five personality model.
-            </p>
-
-            <h3>2. Biological Perspective</h3>
-            <p>
-                The biological perspective suggests that brain activity and genetics significantly influence whether someone is more introverted or extroverted. Research using neuroimaging has shown that introverts have higher baseline activity in the frontal lobes and anterior thalamus, which are associated with internal thoughts and problem-solving. Extroverts show more activity in the anterior insula and anterior cingulate cortex, areas associated with sensory processing and external stimuli. Additionally, introverts may react more strongly to stimulation due to sensitivity to the neurotransmitter dopamine, causing them to prefer calmer environments.
-            </p>
-
-            <h3>3. Environmental and Social Influences</h3>
-            <p>
-                While biology plays a role, environmental factors also shape personality expression. Cultural backgrounds, family dynamics, and past experiences can influence how people present themselves socially. Someone born with introverted tendencies might develop stronger social skills in an outgoing family environment, or vice versa. This suggests that introversion and extroversion are influenced by both nature (genetics) and nurture (environment).
+            <p style="margin-top: 15px; color: #555;">
+            Modern psychology recognizes that these personality traits are influenced by both 
+            genetic factors and environmental experiences. Understanding these differences helps 
+            improve communication and collaboration in academic and professional settings.
             </p>
         </div>
-
-        <div class="card">
-            <h2>Real-World Example</h2>
-            <div class="example">
-                Imagine two students at a school dance on Friday night. One student feels energized by talking to many people, dancing all night, and being at the center of the action. The other student enjoys spending quality time with only a few close friends and decides to leave early because the loud music, crowded dance floor, and constant social demands feel overwhelming. Neither student is having a bad time—they're just experiencing the same event differently based on their personality type. This example shows how extroverts and introverts experience social situations differently, and why understanding these differences is crucial for empathy and communication.
-            </div>
+        <div class="intro-image">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop" alt="People having meaningful conversations">
         </div>
+    </div>
+</div>
 
-        <div class="card">
-            <h2>Outside Sources & References</h2>
-            <div class="sources">
-                <ol>
-                    <li>
-                        <strong>American Psychological Association (APA) - Personality:</strong>
-                        <a href="https://www.apa.org/topics/personality" target="_blank">https://www.apa.org/topics/personality</a>
-                    </li>
-                    <li>
-                        <strong>Simply Psychology - Personality Theories:</strong>
-                        <a href="https://www.simplypsychology.org/personality-theories.html" target="_blank">https://www.simplypsychology.org/personality-theories.html</a>
-                    </li>
-                    <li>
-                        <strong>Psychology Today - Introversion:</strong>
-                        <a href="https://www.psychologytoday.com/basics/introversion" target="_blank">https://www.psychologytoday.com/basics/introversion</a>
-                    </li>
-                    <li>
-                        <strong>Carl Jung Institute - Jungian Psychology:</strong>
-                        <a href="https://www.jungla.ch/" target="_blank">https://www.jungla.ch/</a>
-                    </li>
-                </ol>
-            </div>
+<!-- Comparison Section -->
+<div class="card">
+    <h2>Key Characteristics</h2>
+    <div class="comparison-grid">
+        <div class="comparison-card intro-card">
+            <h4>🤫 Introverts Tend To:</h4>
+            <ul>
+                <li>Prefer small, close-knit groups</li>
+                <li>Recharge through solitude</li>
+                <li>Listen more than speak</li>
+                <li>Think deeply before responding</li>
+                <li>Enjoy one-on-one conversations</li>
+                <li>Find large crowds draining</li>
+                <li>Excel in focused, solo work</li>
+            </ul>
         </div>
-
-        <div class="card">
-            <h2>Final Reflection</h2>
-            <div class="reflection">
-                <p>
-                    After researching introverts and extroverts, I've gained a deeper understanding of how personality fundamentally shapes the way people interact with the world around them. I learned that neither personality type is inherently better than the other—both possess unique strengths. Introverts often excel at careful analysis, deep thinking, and forming meaningful one-on-one relationships. Extroverts shine in leadership, group collaboration, and bringing energy to social situations. 
-                </p>
-                <p>
-                    Psychology helps us explain why people think and behave so differently, which can significantly improve understanding and communication between others. Rather than viewing introversion or extroversion as limitations, we should celebrate these differences as part of human diversity. In the real world, teams, workplaces, and communities benefit most when they include and value both introverts and extroverts, allowing each to contribute their natural talents.
-                </p>
-            </div>
+        <div class="comparison-card extro-card">
+            <h4>🎉 Extroverts Tend To:</h4>
+            <ul>
+                <li>Thrive in social situations</li>
+                <li>Gain energy from group activities</li>
+                <li>Speak spontaneously and openly</li>
+                <li>Enjoy being the center of attention</li>
+                <li>Build wide networks easily</li>
+                <li>Find quiet environments boring</li>
+                <li>Excel in collaborative work</li>
+            </ul>
         </div>
-    </section>
+    </div>
+</div>
 
-    <footer>
-        <p>🎓 Psychology Project Website | Created by Student | © 2025</p>
-    </footer>
+<!-- Gallery of Personality Differences -->
+<div class="card">
+    <h2>Visual Representation</h2>
+    <div class="image-gallery">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop" alt="Thoughtful person">
+            <div class="gallery-caption">Reflective Nature</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=500&auto=format&fit=crop" alt="Social gathering">
+            <div class="gallery-caption">Social Energy</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=500&auto=format&fit=crop" alt="Group collaboration">
+            <div class="gallery-caption">Team Collaboration</div>
+        </div>
+    </div>
+</div>
+
+<!-- Vocabulary Section -->
+<div class="card">
+    <h2>Psychology Vocabulary (5 Key Terms)</h2>
+    <div class="vocab">
+        <div><b>🧠 Introversion</b><br>Preference for internal reflection and quiet environments; tendency to process information internally.</div>
+        <div><b>⚡ Extroversion</b><br>Preference for external stimulation and social interaction; tendency to be outgoing and energetic.</div>
+        <div><b>👤 Personality</b><br>Consistent patterns of thinking, feeling, and behavior that characterize an individual.</div>
+        <div><b>🪞 Self-Concept</b><br>An individual's perception and understanding of themselves including abilities and qualities.</div>
+        <div><b>👥 Social Behavior</b><br>How individuals act in social situations and group settings based on personality traits.</div>
+    </div>
+</div>
+
+<!-- Theories Section with Images -->
+<div class="card">
+    <h2>Psychological Theories & Perspectives</h2>
+    
+    <h3>📊 Big Five Personality Model</h3>
+    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop" alt="Big Five Personality Model" class="theory-image">
+    <p>
+    The Big Five is one of the most widely accepted models in modern psychology.
+    It includes five dimensions: openness, conscientiousness, extraversion, agreeableness, and neuroticism.
+    Extraversion specifically measures how sociable, energetic, and outgoing a person is.
+    This model has been validated across multiple cultures and age groups, making it a gold standard in personality research.
+    </p>
+
+    <h3>🔍 Psychoanalytic Perspective (Sigmund Freud)</h3>
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="Psychoanalytic Therapy" class="theory-image">
+    <p>
+    Freud proposed that personality is shaped by unconscious processes and early childhood experiences.
+    He believed that internal conflicts between different parts of the mind influence behavior and emotional responses.
+    According to Freud, introverts may have stronger superego influences, while extroverts may be more id-driven.
+    </p>
+
+    <h3>🌟 Humanistic Perspective (Abraham Maslow)</h3>
+    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=800&auto=format&fit=crop" alt="Personal Growth" class="theory-image">
+    <p>
+    Maslow's humanistic theory emphasizes personal growth and self-actualization.
+    It suggests that individuals are motivated to achieve their highest potential through self-development and fulfillment.
+    Both introverts and extroverts can achieve self-actualization through paths that align with their natural personality traits.
+    </p>
+
+    <h3>🧬 Neuobiological Perspective</h3>
+    <img src="https://images.unsplash.com/photo-1535528033826-8b830c315752?q=80&w=800&auto=format&fit=crop" alt="Brain Research" class="theory-image">
+    <p>
+    Modern neuroscience shows that introversion and extroversion have biological roots.
+    Brain imaging studies reveal differences in neural activity between introverts and extroverts.
+    Introverts show more activity in the prefrontal cortex (planning, decision-making),
+    while extroverts show more activity in areas associated with sensation-seeking and social reward.
+    </p>
+</div>
+
+<!-- Real-World Application -->
+<div class="card">
+    <h2>Real-World Applications</h2>
+    <div class="example">
+        <strong>📚 Classroom Scenario:</strong>
+        In a classroom group project, some students naturally take leadership roles, actively contributing ideas and engaging with peers.
+        Others prefer to work independently, focusing deeply on their assigned tasks.
+        Both approaches are effective and reflect different personality orientations rather than ability differences.
+        Teachers can leverage these differences by creating roles that allow all personality types to contribute meaningfully.
+    </div>
+    <div class="example">
+        <strong>💼 Workplace Example:</strong>
+        In a team meeting, extroverted team members quickly generate ideas and build momentum through discussion.
+        Introverted team members observe, listen, and often provide thoughtful insights after careful consideration.
+        The most successful teams combine both types, creating a balance between quick idea generation and thoughtful analysis.
+    </div>
+</div>
+
+<!-- Sources -->
+<div class="card">
+    <h2>📚 Sources (Non-Wikipedia)</h2>
+    <p class="source">
+        <a href="https://www.apa.org" target="_blank">American Psychological Association (APA)</a> — https://www.apa.org<br><br>
+        <a href="https://www.simplypsychology.org/big-five-personality.html" target="_blank">Simply Psychology — Big Five Personality Model</a> — https://www.simplypsychology.org/big-five-personality.html<br><br>
+        <a href="https://www.psychologytoday.com/basics/introversion" target="_blank">Psychology Today — Introversion</a> — https://www.psychologytoday.com/basics/introversion<br><br>
+        <a href="https://www.verywellfamily.com" target="_blank">Verywell Family — Personality Development</a> — https://www.verywellfamily.com
+    </p>
+</div>
+
+<!-- Conclusion / Reflection -->
+<div class="card">
+    <h2>✨ Conclusion & Reflection</h2>
+    <p>
+    This project helped me understand that personality differences are natural and scientifically studied in psychology.
+    Introversion and extroversion exist on a spectrum rather than as fixed categories.
+    The Big Five model, Freud's psychoanalytic theory, Maslow's humanistic perspective, and modern neurobiology
+    all provide different explanations for human behavior and personality expression.
+    </p>
+    <p style="margin-top: 15px;">
+    Overall, no personality type is better than another; each has unique strengths and contributes differently in social and academic environments.
+    Understanding these differences fosters empathy, improves communication, and helps create inclusive environments
+    where all personality types can thrive and contribute their unique talents.
+    </p>
+    <p style="margin-top: 15px; font-weight: 600; color: #1e3c72;">
+    Key Takeaway: Both introverts and extroverts bring valuable perspectives to the world. The key is to understand and appreciate these differences.
+    </p>
+</div>
+
+</section>
+
+<footer>
+    <p>🧠 Psychology Project Website | Student Submission | © 2025</p>
+    <p>Built with HTML, CSS, and JavaScript | Images from Unsplash</p>
+</footer>
+
 </body>
 </html>
